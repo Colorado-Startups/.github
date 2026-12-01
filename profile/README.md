@@ -14,7 +14,7 @@ Founders come first. Talent, capital and service providers are welcome too.
 | [Fusion Canyon](https://coloradostartups.org/regions/fusion-canyon/) | Fort Collins, Loveland, Windsor | [fusion-canyon](https://github.com/Colorado-Startups/fusion-canyon) |
 | [Space Peak](https://coloradostartups.org/regions/space-peak/) | Colorado Springs, Fountain | [space-peak](https://github.com/Colorado-Startups/space-peak) |
 
-Each region's line follows named roads and is about the size of Silicon Valley. The data is open: [`data/geo/`](https://github.com/Colorado-Startups/coloradostartups.org/tree/main/data/geo).
+Each region's line follows named roads and is about the size of Silicon Valley. The data is open: [`data/geo/`](https://github.com/Colorado-Startups/website/tree/main/data/geo).
 
 | Link | Where |
 |---|---|
