@@ -1,0 +1,10 @@
+[
+ {
+  "id": "docs.dead_paths",
+  "params": {
+   "doc_set_left_out": [
+    { "glob": "profile/README.md", "why": "the organization's profile page, which GitHub shows on the org's overview; it describes no code in this repo" }
+   ]
+  }
+ }
+]

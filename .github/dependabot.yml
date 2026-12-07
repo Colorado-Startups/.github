@@ -1,0 +1,13 @@
+# Bastion's Dependabot starter (SoulCraft-Org/bastion templates/ci/dependabot.yml, v7.2.0): one weekly pull request
+# bumps every action pin, the Bastion pins included. A new release waits 14 days first.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 14
+    groups:
+      actions:
+        patterns: ["*"]

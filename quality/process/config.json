@@ -1,0 +1,63 @@
+{
+ "comment": "The .github repo's Process page config and maps file (Bastion actions/pages/action.yml; maps: pages/maps/README.md), engine v7.2.0. No deploy map: this repo ships no deployment. Triage drops its card step: this repo has no project board, so projects.latest_cycle_hours is not on its Quality page. The guard map comes from the Claudius pack that quality/config.json pins.",
+ "repos": [
+  ".github"
+ ],
+ "docs": {
+  "maps": "quality/process/config.json"
+ },
+ "repo_url": "https://github.com/Colorado-Startups/.github/blob/main",
+ "maps": [
+  {
+   "use": "delivery"
+  },
+  {
+   "use": "guard"
+  },
+  {
+   "use": "adopt"
+  },
+  {
+   "use": "measure"
+  },
+  {
+   "use": "code"
+  },
+  {
+   "use": "triage",
+   "steps": {
+    "card": {
+     "drop": true
+    }
+   }
+  },
+  {
+   "use": "secure"
+  }
+ ],
+ "data": "quality/process/data/org.json",
+ "history": null,
+ "out": "quality/dist",
+ "pages": {
+  "process": "process.html"
+ },
+ "tabs": [
+  "build",
+  "ci",
+  "testing"
+ ],
+ "heading": ".github",
+ "collector": "Git Crafter actions/pages",
+ "nav": [
+  {
+   "href": "index.html",
+   "label": "Quality, Speed and Consumption",
+   "icon": "speed"
+  },
+  {
+   "page": "process",
+   "label": "Process",
+   "icon": "plan"
+  }
+ ]
+}
