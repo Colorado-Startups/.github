@@ -1,0 +1,27 @@
+name: ci
+
+# The CI standard (SoulCraft-Org/bastion templates/ci/README.md, v7.2.0): this repo calls Bastion's reusable
+# workflow, which runs each job on GitHub's standard hosted runners. Dependabot's github-actions entry bumps the pin.
+# short runs the cloud-test and ci-pool self-tests and the allowlist check; the ruleset on main requires ci / ci-ok.
+# self-test.yml and secret-scan.yml still run beside it.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A newer push cancels a pull request's older run; a push to main always finishes.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  ci:
+    uses: SoulCraft-Org/bastion/.github/workflows/ci-standard.yml@feedd40e028a73d4eca485d455bdd20b8fa21a5a # v7.2.0
+    with:
+      short: |
+        python3 -I cloud-test/cloud_test.py --self-test
+        python3 -I cloud-test/cloud_test.py check --allowlist=.github/cloud-test.json
+        python3 -I ci-pool/ci_pool.py --self-test

@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "$comment": "This repo's written exceptions to the CI standard (SoulCraft-Org/bastion tools/ci_standard.py, templates/ci/README.md).",
+  "skip": {
+    "cloud-test.yml": "The shared cloud-test workflow. Its setup step calls ./.cloud-test/.github/actions/setup, this repo's own .github/actions/setup checked out at job.workflow_sha only at run time, so the checker cannot read it, and its shards run on the CI_RUNNER variable, a plain label, else ubuntu-latest, which cloud_test.py checks (cloud-test.yml header; Paul, 2026-11-02). self-test.yml's smoke job runs it on every change to it."
+  }
+}
