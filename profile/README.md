@@ -23,9 +23,9 @@ Colorado is the land of light.
 
 | Region | Where | Meaning | Site |
 |---|---|---|---|
-| 🐉 [Photon Mountain](https://github.com/Colorado-Startups/photon-mountain) | Boulder, Golden, Denver corridor | The mountain of light | Not live yet |
-| 🐦‍🔥 [Fusion Canyon](https://github.com/Colorado-Startups/fusion-canyon) | Fort Collins | The place of fusion energy, the place of stars | Not live yet |
-| 🦅 [Space Peak](https://github.com/Colorado-Startups/space-peak) | Southern Colorado | The peak of flight, the gateway to space | [spacepeak.co](https://spacepeak.co) |
+| <img src="https://raw.githubusercontent.com/Colorado-Startups/brand/v5.0.0-alpha.6/dist/crests/photon-mountain-512.png" alt="Photon Mountain crest: a white dragon" width="40"> [Photon Mountain](https://github.com/Colorado-Startups/photon-mountain) | Boulder, Golden, Denver corridor | The mountain of light | Not live yet |
+| <img src="https://raw.githubusercontent.com/Colorado-Startups/brand/v5.0.0-alpha.6/dist/crests/fusion-canyon-512.png" alt="Fusion Canyon crest: a phoenix" width="40"> [Fusion Canyon](https://github.com/Colorado-Startups/fusion-canyon) | Fort Collins | The place of fusion energy, the place of stars | Not live yet |
+| <img src="https://raw.githubusercontent.com/Colorado-Startups/brand/v5.0.0-alpha.6/dist/crests/space-peak-512.png" alt="Space Peak crest: a griffin" width="40"> [Space Peak](https://github.com/Colorado-Startups/space-peak) | Southern Colorado | The peak of flight, the gateway to space | [spacepeak.co](https://spacepeak.co) |
 
 Built jointly by Colorado Startups and Colorado Compute.
 
