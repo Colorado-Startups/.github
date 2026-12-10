@@ -23,7 +23,7 @@ flowchart LR
 | Directory / Component | Purpose | Key Files / Commands |
 |---|---|---|
 | [`profile/`](profile/README.md) | The organization's profile page | `profile/README.md` |
-| Planning & Wiki | Board & org overview for next sessions | [Org Wiki](https://github.com/Colorado-Startups/.github/wiki) · [Project board #27](https://github.com/orgs/Colorado-Startups/projects/27) |
+| Planning & Wiki | Board & org overview for next sessions | [Org Wiki](https://github.com/Colorado-Startups/.github/wiki) · [Project board #27](https://github.com/orgs/Colorado-Startups/projects/27) (org members) |
 | [`cloud-test/`](cloud-test/README.md) | Tool behind the shared cloud-test workflow running repo tests on hosted runners | `cloud-test/cloud_test.py`, `python3 -I cloud-test/cloud_test.py --self-test`, `check --allowlist=.github/cloud-test.json` |
 | [`ci-pool/`](ci-pool/README.md) | Meter for the organization's pool of free CI minutes | `ci-pool/ci_pool.py`, `python3 -I ci-pool/ci_pool.py --self-test` |
 | `workflow-templates/` | The cloud-test caller a repository copies | `workflow-templates/cloud-test.yml`, `workflow-templates/cloud-test.properties.json` |
