@@ -37,7 +37,7 @@ Colorado is the land of light.
 | Main website & MCP | [website](https://github.com/Colorado-Startups/website) | [coloradostartups.org](https://coloradostartups.org) |
 | Public hubs & catalogs | [startup-leaderboard](https://github.com/Colorado-Startups/startup-leaderboard) · [investor-leaderboard](https://github.com/Colorado-Startups/investor-leaderboard) · [events](https://github.com/Colorado-Startups/events) · [resources](https://github.com/Colorado-Startups/resources) · [startup-credits](https://github.com/Colorado-Startups/startup-credits) | [Leaderboard](https://coloradostartups.org/leaderboard/) · [Investors](https://coloradostartups.org/investors/) · [Events](https://coloradostartups.org/events/) · [Resources](https://coloradostartups.org/ecosystem-canvas/) · [Perks](https://coloradostartups.org/perks/) |
 | Brand & visual tokens | [brand](https://github.com/Colorado-Startups/brand) | [Brand guide](https://colorado-startups.github.io/brand/) |
-| Open-source founder tools | [legallas](https://github.com/Colorado-Startups/legallas) · [linken](https://github.com/Colorado-Startups/linken) · [mailhub](https://github.com/Colorado-Startups/mailhub) | Open-source repositories |
+| Open-source founder tools | [legallas](https://github.com/Colorado-Startups/legallas) · [linken](https://github.com/Colorado-Startups/linken) · [assistwen](https://github.com/Colorado-Startups/assistwen) | Open-source repositories |
 
 Built jointly by Colorado Startups and [Colorado Compute](https://coloradocompute.org/).
 
