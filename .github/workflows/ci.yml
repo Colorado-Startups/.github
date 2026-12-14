@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   ci:
-    uses: SoulCraft-Org/bastion/.github/workflows/ci-standard.yml@feedd40e028a73d4eca485d455bdd20b8fa21a5a # v7.2.0
+    uses: SoulCraft-Org/bastion/.github/workflows/ci-standard.yml@0719662ec0229ad14c8d1aca4a5f2dfd4c954abf # v7.2.0
     with:
       short: |
         python3 -I cloud-test/cloud_test.py --self-test

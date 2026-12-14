@@ -46,7 +46,7 @@ jobs:
         with:
           node-version: 26
 
-      - uses: SoulCraft-Org/bastion/actions/pages@feedd40e028a73d4eca485d455bdd20b8fa21a5a # v7.2.0
+      - uses: SoulCraft-Org/bastion/actions/pages@0719662ec0229ad14c8d1aca4a5f2dfd4c954abf # v7.2.0
         with:
           pages: process quality
           config: quality/process/config.json
