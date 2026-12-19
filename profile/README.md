@@ -17,9 +17,9 @@ Colorado is the land of light.
 | ♨️ | clean energy, like geothermal | Colorado Energy Office awarded $12.4M to seven geothermal projects in April 2026; Pagosa Springs heats downtown with geothermal wells | [Renewable Energy Magazine](https://www.renewableenergymagazine.com/geothermal/polis-administration-awards-12-4-million-to-20260421) · [Pagosa Springs](https://en.wikipedia.org/wiki/Pagosa_Springs,_Colorado) |
 | ⭐ | star energy, like fusion | CSU and Marvel Fusion's $160M ATLAS laser fusion facility in Fort Collins topped out in April 2026, due in early 2027 | [BizWest](https://bizwest.com/2026/05/10/csus-new-atlas-facility-aims-to-accelerate-fusion-energy-breakthrough/) |
 
-## Six regions
+## Seven regions
 
-[![Map of Colorado with six Colorado Startups regions: Fusion Canyon, Photon Mountain, Genome Basin, Aero Plateau, Space Peak and Therma Mesa](https://coloradostartups.org/maps/colorado.svg?v=6-regions)](https://coloradostartups.org/regions/)
+[![Map of Colorado with seven Colorado Startups regions: Fusion Canyon, Photon Mountain, Genome Basin, Aero Plateau, Space Peak, Therma Caldera and Helios Mesa](https://coloradostartups.org/maps/colorado.svg?v=7-regions)](https://coloradostartups.org/regions/)
 
 | Region | Where | Meaning | Site |
 |---|---|---|---|
@@ -28,7 +28,8 @@ Colorado is the land of light.
 | <img src="https://raw.githubusercontent.com/Colorado-Startups/brand/v5.0.0-rc.3/dist/crests/space-peak-512.png" alt="Space Peak crest: a griffin" width="40"> [Space Peak](https://github.com/Colorado-Startups/space-peak) | Colorado Springs, Manitou Springs | The peak of flight and space operations | [spacepeak.co](https://spacepeak.co) · [Region page](https://coloradostartups.org/regions/space-peak/) |
 | <img src="https://raw.githubusercontent.com/Colorado-Startups/brand/v5.0.0-rc.3/dist/crests/genome-basin-512.png" alt="Genome Basin crest: a dawn unicorn" width="40"> [Genome Basin](https://github.com/Colorado-Startups/genome-basin) | Aurora (Fitzsimons / CU Anschutz) to East Denver | The basin of genomics, cell therapy and life sciences | [Region page](https://coloradostartups.org/regions/genome-basin/) (`genomebasin.co` soon) |
 | <img src="https://raw.githubusercontent.com/Colorado-Startups/brand/v5.0.0-rc.3/dist/crests/aero-plateau-512.png" alt="Aero Plateau crest: a pegasus" width="40"> [Aero Plateau](https://github.com/Colorado-Startups/aero-plateau) | DIA, Watkins, Buckley SFB to Centennial & Lone Tree | The high-plains plateau of aircraft, rockets and spacecraft | [Region page](https://coloradostartups.org/regions/aero-plateau/) (`aeroplateau.co` soon) |
-| <img src="https://raw.githubusercontent.com/Colorado-Startups/brand/v5.0.0-rc.3/dist/crests/therma-mesa-512.png" alt="Therma Mesa crest: a sky brachiosaur" width="40"> [Therma Mesa](https://github.com/Colorado-Startups/therma-mesa) | Durango, Pagosa Springs, Southwest Colorado | The mesa of geothermal heat, solar, space and AI | [Region page](https://coloradostartups.org/regions/therma-mesa/) (`thermamesa.co` soon) |
+| <img src="https://raw.githubusercontent.com/Colorado-Startups/brand/951245d3da9576044280c21a931d284caac88baf/dist/crests/therma-caldera-512.png" alt="Therma Caldera crest: a sky brachiosaur" width="40"> [Therma Caldera](https://github.com/Colorado-Startups/therma-caldera) | Durango, Bayfield, Ignacio, Pagosa Springs | The caldera of geothermal heat, solar, space and AI | [Region page](https://coloradostartups.org/regions/therma-caldera/) (`thermacaldera.co` pending) |
+| <img src="https://raw.githubusercontent.com/Colorado-Startups/brand/951245d3da9576044280c21a931d284caac88baf/dist/crests/helios-mesa-512.png" alt="Helios Mesa crest: a geometric flat-top mesa" width="40"> [Helios Mesa](https://github.com/Colorado-Startups/helios-mesa) | Grand Junction, Fruita, Palisade | The sunlit mesa of the Grand Valley and Western Slope | [Region page](https://coloradostartups.org/regions/helios-mesa/) (`heliosmesa.co` pending) |
 
 ## Open data, hubs and tools
 
@@ -53,4 +54,4 @@ Built jointly by Colorado Startups and [Colorado Compute](https://coloradocomput
 | Brand repo | [Colorado-Startups/brand](https://github.com/Colorado-Startups/brand) |
 | Map data | [website/data/geo](https://github.com/Colorado-Startups/website/tree/main/data/geo) |
 
-From the brand at [`v5.0.0-rc.3`](https://github.com/Colorado-Startups/brand/releases/tag/v5.0.0-rc.3) and [strategy](https://github.com/Colorado-Startups/brand/blob/main/data/strategy.yaml). Where they differ, the brand wins.
+From the brand at [`951245d3`](https://github.com/Colorado-Startups/brand/commit/951245d3da9576044280c21a931d284caac88baf) and [strategy](https://github.com/Colorado-Startups/brand/blob/main/data/strategy.yaml). Where they differ, the brand wins.
