@@ -2,7 +2,7 @@
 
 The Colorado Startups organization's `.github` repository. It holds the organization's profile page and the CI tooling its repositories share.
 
-Brand: [Colorado Startups brand guide](https://colorado-startups.github.io/brand/)
+Brand: [Colorado Startups brand guide](https://colorado-startups.github.io/brand/) ([`Colorado-Startups/brand@v5.10.0`](https://github.com/Colorado-Startups/brand/releases/tag/v5.10.0), Decision 147)
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#EBF5FE","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
