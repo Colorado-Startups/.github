@@ -1,0 +1,40 @@
+name: Bug report
+description: Report a reproducible bug, broken link, or unexpected behavior.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for reporting a bug! Please remove any secrets, tokens, or personal data before submitting.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: One or two sentences describing what went wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Exact commands, URLs, or steps that trigger the bug.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual behavior
+      description: What should happen, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, browser, Node/Rust version, or commit SHA (if relevant).
+  - type: checkboxes
+    id: hygiene
+    attributes:
+      label: Public repository check
+      options:
+        - label: This issue contains no secrets, tokens, personal data, or security vulnerabilities (report security bugs privately via the Security tab).
+          required: true

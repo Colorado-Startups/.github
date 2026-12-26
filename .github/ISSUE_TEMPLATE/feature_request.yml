@@ -1,0 +1,33 @@
+name: Feature or improvement
+description: Propose a new feature, enhancement, or documentation improvement.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: Open-ended ideas can also start in the repository's Discussions tab.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Concise description of the proposed change.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem it solves
+      description: Who benefits and why this change matters.
+    validations:
+      required: true
+  - type: textarea
+    id: approach
+    attributes:
+      label: Proposed approach
+      description: Relevant files, trade-offs, or alternatives considered.
+  - type: checkboxes
+    id: hygiene
+    attributes:
+      label: Public repository check
+      options:
+        - label: This proposal contains no secrets, tokens, or private account data.
+          required: true
