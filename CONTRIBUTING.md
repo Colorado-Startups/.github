@@ -26,7 +26,22 @@ flowchart LR
 | Disclose AI tool assistance in the PR description | Helps reviewers calibrate their checks |
 | Keep prose plain with no em dashes or spaced en dashes | Matches org writing hygiene |
 
-## 3. Review and Merge
+## 3. Contributor Ladder
+
+Every public repository uses a three-tier access model so anyone can contribute immediately while `main` and secrets stay protected.
+
+```mermaid
+flowchart LR
+  T1["Tier 1: Open Community<br/>Forks · Issues · Discussions · Wikis"] --> T2["Tier 2: community-triage<br/>Triage on public repos · Write on public boards"] --> T3["Tier 3: Core maintainers<br/>Write + protected main · Copilot Agents"]
+```
+
+| Tier | Access | What You Can Do | Security Boundary |
+| --- | --- | --- | --- |
+| **Tier 1: Open Community** | Any GitHub user (no invite required) | Open **Issues** and **Discussions**, edit public **Wikis**, submit **fork + PR** code changes, and use your own AI agent guided by each repo's `AGENTS.md`. Public Project boards auto-add open Issues and PRs automatically (`is:issue,pr is:open`). | Protected `main` requires review; first-time fork CI waits for one maintainer approval click and gets zero secrets. |
+| **Tier 2: `community-triage`** | Active volunteers invited to the `community-triage` team | Everything in Tier 1, plus **Triage** on public repos and **Write** on public Project boards: create and move Project cards, label/assign/close Issues and PRs, and mark Discussion answers. | No push access to `main`, no PR merge/approval power, no secret or settings access. |
+| **Tier 3: Core `maintainers`** | Trusted repeat contributors | Everything in Tier 2, plus **Write** access: push feature branches, approve first-time fork CI runs, and trigger GitHub Copilot coding agents on isolated `copilot/*` branches. | Branch rulesets protect `main`; GitHub blocks Copilot and the requester from approving or merging its own PR. |
+
+## 4. Review and Merge
 
 A maintainer reviews every pull request and squash-merges it once CI and DCO checks pass. First-time external fork PRs wait for one maintainer click before running workflows, and fork workflows never receive secrets.
 
