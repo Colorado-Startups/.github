@@ -1,0 +1,35 @@
+name: repo-hygiene
+
+# Thin caller for Colorado-Startups/.github reusable repository hygiene workflow,
+# backed by published SoulCraft-Org/bastion v7.2.0.
+# Pin `uses:` to the latest full 40-char commit SHA of Colorado-Startups/.github
+# main (Dependabot bumps it automatically). See repo-hygiene/README.md.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: repo-hygiene-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  hygiene:
+    uses: Colorado-Startups/.github/.github/workflows/reusable-hygiene.yml@b2e9374f35d6a6be614e890341992d4ebfcbce63 # .github main; bump to the latest main SHA containing reusable-hygiene.yml
+    with:
+      run-json: true
+      run-private-boundary: true
+      run-dashes: true
+      run-public-scan: true
+      # allow-emails-file: .github/public-scan-allow.txt
+      # skip-dirs: ""
+      # exclude-paths: ""
+      # run-voice-lint: false
+      # voice-lint-files: |
+      #   README.md
+      #   docs/**/*.md
+      # voice-lint-rules: ""

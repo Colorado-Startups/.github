@@ -1,0 +1,5 @@
+{
+  "name": "repo-hygiene",
+  "description": "Run JSON, private-boundary, banned-dash, and Bastion v7.2.0 public_scan checks through the shared Colorado Startups workflow.",
+  "categories": ["Continuous integration"]
+}
