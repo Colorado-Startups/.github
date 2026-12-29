@@ -2,7 +2,7 @@
 
 The Colorado Startups organization's `.github` repository. It holds the organization's profile page and the CI tooling its repositories share.
 
-Brand: [Colorado Startups brand guide](https://colorado-startups.github.io/brand/) ([`Colorado-Startups/brand@v6.1.0`](https://github.com/Colorado-Startups/brand/releases/tag/v6.1.0), Decisions 152 and 156)
+Brand: [Colorado Startups brand guide](https://colorado-startups.github.io/brand/) ([`Colorado-Startups/brand@v6.1.0`](https://github.com/Colorado-Startups/brand/releases/tag/v6.1.0), Decisions 152 and 154; Decision 156 on [`brand@main`](https://github.com/Colorado-Startups/brand/blob/main/decisions.md))
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#EBF5FE","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
@@ -23,7 +23,7 @@ flowchart LR
 | Directory / Component | Purpose | Key Files / Commands |
 |---|---|---|
 | [`profile/`](profile/README.md) | The organization's profile page | `profile/README.md` |
-| Planning & Wiki | `.github` intentionally has no dedicated repo board. CI bugs and chores live in [Issues](https://github.com/Colorado-Startups/.github/issues); cross-repo and org-infra epics live on the private [Colorado Startups org board #27](https://github.com/orgs/Colorado-Startups/projects/27) (org members) · [Org Wiki](https://github.com/Colorado-Startups/.github/wiki) |
+| Planning & Wiki | `.github` intentionally has no dedicated repo board; CI bugs and chores live in Issues, and cross-repo/org-infra epics live on private org board `#27` | [Issues](https://github.com/Colorado-Startups/.github/issues) · [Colorado Startups org board #27](https://github.com/orgs/Colorado-Startups/projects/27) (org members) · [Org Wiki](https://github.com/Colorado-Startups/.github/wiki) |
 | [`cloud-test/`](cloud-test/README.md) | Tool behind the shared cloud-test workflow running repo tests on hosted runners | `cloud-test/cloud_test.py`, `python3 -I cloud-test/cloud_test.py --self-test`, `check --allowlist=.github/cloud-test.json` |
 | [`ci-pool/`](ci-pool/README.md) | Meter for the organization's pool of free CI minutes | `ci-pool/ci_pool.py`, `python3 -I ci-pool/ci_pool.py --self-test` |
 | `workflow-templates/` | The cloud-test caller a repository copies | `workflow-templates/cloud-test.yml`, `workflow-templates/cloud-test.properties.json` |

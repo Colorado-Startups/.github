@@ -54,4 +54,4 @@ Built jointly by Colorado Startups and [Colorado Compute](https://coloradocomput
 | Brand repo | [Colorado-Startups/brand](https://github.com/Colorado-Startups/brand) |
 | Map data | [website/data/geo](https://github.com/Colorado-Startups/website/tree/main/data/geo) |
 
-From the brand at [`v6.1.0`](https://github.com/Colorado-Startups/brand/releases/tag/v6.1.0) (Decisions 152 and 156) and [strategy](https://github.com/Colorado-Startups/brand/blob/main/data/strategy.yaml). Where they differ, the brand wins.
+From the brand at [`v6.1.0`](https://github.com/Colorado-Startups/brand/releases/tag/v6.1.0) (Decisions 152 and 154; Decision 156 on [`brand@main`](https://github.com/Colorado-Startups/brand/blob/main/decisions.md)) and [strategy](https://github.com/Colorado-Startups/brand/blob/main/data/strategy.yaml). Where they differ, the brand wins.
