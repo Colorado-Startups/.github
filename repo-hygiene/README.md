@@ -40,13 +40,13 @@ Each reusable workflow checks out three sibling folders under `$GITHUB_WORKSPACE
 
 | Input or secret | Type | Default | Purpose |
 | --- | --- | --- | --- |
-| `scan-scope` | string | `"pr-range"` | `"pr-range"` scans `base..head` on pull requests; `"full-history"` scans all ancestors |
+| `scan-scope` | string | `"pr-range"` | `"pr-range"` scans `base..head` on pull requests; `"full-history"` scans all ancestors on non-PR events |
 | `forbid-gitleaks-toml` | boolean | `false` | Fail when the trusted commit holds `.gitleaks.toml` so default gitleaks rules apply |
 | `run-private-terms` | boolean | `false` | Run Bastion `v7.2.0` `private_terms.py` against tracked files |
 | `require-private-terms` | boolean | `false` | Exit 2 when `PRIVATE_TERMS` is unset on non-fork runs |
 | `secrets.PRIVATE_TERMS` | secret | optional | Regex secret of terms blocked from public tracked files |
 
-`reusable-secret-scan.yml` always reads `.gitleaks.toml` and `.gitleaksignore` from the trusted commit (`PR_BASE` for `pr-range`, else `HEAD`). It prints each trusted `.gitleaksignore` entry as a `::warning::` annotation.
+`reusable-secret-scan.yml` always reads `.gitleaks.toml` and `.gitleaksignore` from the trusted commit (`PR_BASE` on pull requests, failing closed with exit 3 if missing or unresolvable, else `GITHUB_SHA` on `push` or `workflow_dispatch`). It prints each trusted `.gitleaksignore` entry as a `::warning::` annotation.
 
 ### `reusable-hygiene.yml`
 
