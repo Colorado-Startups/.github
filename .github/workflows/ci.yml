@@ -25,3 +25,4 @@ jobs:
         python3 -I cloud-test/cloud_test.py --self-test
         python3 -I cloud-test/cloud_test.py check --allowlist=.github/cloud-test.json
         python3 -I ci-pool/ci_pool.py --self-test
+        python3 -I repo-hygiene/hygiene_check.py --self-test

@@ -1,0 +1,168 @@
+name: reusable-hygiene
+
+# Shared repository hygiene workflow backed by published SoulCraft-Org/bastion
+# v7.2.0 (6ad6259ac745e3ca4ac3be70177bc7a9a2e719ae). Consolidates duplicated
+# tools/checks.ts and tools/check-dashes.ts across org repositories and runs
+# Bastion's public_scan.py (plus optional voice_lint.py). See repo-hygiene/README.md.
+#
+# Helper repos live in sibling directories (repo, org-hygiene, bastion-tools)
+# because Bastion's public_scan.py walks the target directory tree.
+on:
+  workflow_call:
+    inputs:
+      run-json:
+        description: "Parse every tracked JSON file"
+        required: false
+        default: true
+        type: boolean
+      run-private-boundary:
+        description: "Check forbidden private file/dir names and cs_/evidence JSON keys"
+        required: false
+        default: true
+        type: boolean
+      run-dashes:
+        description: "Fail on Unicode em dashes or spaced en dashes"
+        required: false
+        default: true
+        type: boolean
+      run-public-scan:
+        description: "Run Bastion v7.2.0 public_scan.py generic scan"
+        required: false
+        default: true
+        type: boolean
+      allow-emails-file:
+        description: "Optional repo-relative allowlist file for public_scan.py generic"
+        required: false
+        default: ""
+        type: string
+      skip-dirs:
+        description: "Comma-separated extra directory names skipped by the dash check"
+        required: false
+        default: ""
+        type: string
+      exclude-paths:
+        description: "Comma-separated repo-relative paths excluded from the dash check"
+        required: false
+        default: ""
+        type: string
+      run-voice-lint:
+        description: "Run Bastion v7.2.0 voice_lint.py on voice-lint-files"
+        required: false
+        default: false
+        type: boolean
+      voice-lint-files:
+        description: "Newline-separated repo-relative paths or globs for voice_lint.py"
+        required: false
+        default: ""
+        type: string
+      voice-lint-rules:
+        description: "Optional repo-relative JSON rules file for voice_lint.py"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  hygiene:
+    name: hygiene
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+    steps:
+      - name: Check out caller repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: repo
+          persist-credentials: false
+
+      - name: Check out org hygiene helpers at caller pin
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: org-hygiene
+          sparse-checkout: repo-hygiene
+          persist-credentials: false
+
+      - name: Check out Bastion v7.2.0 hygiene tools
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: SoulCraft-Org/bastion
+          ref: 6ad6259ac745e3ca4ac3be70177bc7a9a2e719ae # v7.2.0
+          path: bastion-tools
+          sparse-checkout: |
+            tools/public_scan.py
+            tools/voice_lint.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Validate caller pin
+        env:
+          WF_REF: ${{ job.workflow_ref }}
+          WF_REPO: ${{ job.workflow_repository }}
+          CALLER_REPO: ${{ github.repository }}
+        run: |
+          python3 -I org-hygiene/repo-hygiene/hygiene_check.py check-pin \
+            --workflow-ref="$WF_REF" --workflow-repo="$WF_REPO" --caller-repo="$CALLER_REPO"
+
+      - name: Run helper self-tests
+        env:
+          RUN_PUBLIC_SCAN: ${{ inputs.run-public-scan }}
+          RUN_VOICE_LINT: ${{ inputs.run-voice-lint }}
+        run: |
+          set -euo pipefail
+          python3 -I org-hygiene/repo-hygiene/hygiene_check.py --self-test
+          if [ "$RUN_PUBLIC_SCAN" = "true" ]; then
+            python3 -I bastion-tools/tools/public_scan.py --self-test
+          fi
+          if [ "$RUN_VOICE_LINT" = "true" ]; then
+            python3 -I bastion-tools/tools/voice_lint.py --self-test
+          fi
+
+      - name: Run JSON, private-boundary, and dash checks
+        env:
+          RUN_JSON: ${{ inputs.run-json }}
+          RUN_PRIVATE_BOUNDARY: ${{ inputs.run-private-boundary }}
+          RUN_DASHES: ${{ inputs.run-dashes }}
+          SKIP_DIRS: ${{ inputs.skip-dirs }}
+          EXCLUDE_PATHS: ${{ inputs.exclude-paths }}
+        run: |
+          set -euo pipefail
+          if [ "$RUN_JSON" != "true" ] && [ "$RUN_PRIVATE_BOUNDARY" != "true" ] && [ "$RUN_DASHES" != "true" ]; then
+            echo "hygiene: JSON, private-boundary, and dash checks all disabled"
+            exit 0
+          fi
+          args=(check --repo=repo)
+          if [ "$RUN_JSON" = "true" ]; then args+=(--json); fi
+          if [ "$RUN_PRIVATE_BOUNDARY" = "true" ]; then args+=(--private-boundary); fi
+          if [ "$RUN_DASHES" = "true" ]; then args+=(--dashes); fi
+          if [ -n "$SKIP_DIRS" ]; then args+=(--skip-dirs="$SKIP_DIRS"); fi
+          if [ -n "$EXCLUDE_PATHS" ]; then args+=(--exclude-paths="$EXCLUDE_PATHS"); fi
+          python3 -I org-hygiene/repo-hygiene/hygiene_check.py "${args[@]}"
+
+      - name: Run Bastion public_scan.py generic
+        if: inputs.run-public-scan
+        env:
+          ALLOW_EMAILS_FILE: ${{ inputs.allow-emails-file }}
+        run: |
+          set -euo pipefail
+          if [ -n "$ALLOW_EMAILS_FILE" ]; then
+            safe_rel="$(python3 -I org-hygiene/repo-hygiene/hygiene_check.py safe-path --repo=repo --path="$ALLOW_EMAILS_FILE" --must-exist)"
+            python3 -I bastion-tools/tools/public_scan.py generic repo "repo/$safe_rel"
+          else
+            python3 -I bastion-tools/tools/public_scan.py generic repo
+          fi
+
+      - name: Run Bastion voice_lint.py
+        if: inputs.run-voice-lint
+        env:
+          VOICE_LINT_FILES: ${{ inputs.voice-lint-files }}
+          VOICE_LINT_RULES: ${{ inputs.voice-lint-rules }}
+        run: |
+          set -euo pipefail
+          args=(voice-lint --repo=repo --bastion-tools=bastion-tools --files="$VOICE_LINT_FILES")
+          if [ -n "$VOICE_LINT_RULES" ]; then
+            args+=(--rules="$VOICE_LINT_RULES")
+          fi
+          python3 -I org-hygiene/repo-hygiene/hygiene_check.py "${args[@]}"

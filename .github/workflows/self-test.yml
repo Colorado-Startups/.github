@@ -12,8 +12,12 @@ on:
     paths:
       - cloud-test/**
       - ci-pool/**
+      - repo-hygiene/**
       - .github/workflows/ci-pool-meter.yml
       - .github/workflows/cloud-test.yml
+      - .github/workflows/reusable-secret-scan.yml
+      - .github/workflows/reusable-hygiene.yml
+      - .github/workflows/secret-scan.yml
       - .github/workflows/self-test.yml
       - .github/actions/**
       - .github/cloud-test.json
@@ -23,8 +27,12 @@ on:
     paths:
       - cloud-test/**
       - ci-pool/**
+      - repo-hygiene/**
       - .github/workflows/ci-pool-meter.yml
       - .github/workflows/cloud-test.yml
+      - .github/workflows/reusable-secret-scan.yml
+      - .github/workflows/reusable-hygiene.yml
+      - .github/workflows/secret-scan.yml
       - .github/workflows/self-test.yml
       - .github/actions/**
       - .github/cloud-test.json
@@ -49,6 +57,7 @@ jobs:
       - run: python3 -I cloud-test/cloud_test.py --self-test
       - run: python3 -I cloud-test/cloud_test.py check --allowlist=.github/cloud-test.json
       - run: python3 -I ci-pool/ci_pool.py --self-test
+      - run: python3 -I repo-hygiene/hygiene_check.py --self-test
 
   smoke:
     needs: self-test
@@ -58,3 +67,7 @@ jobs:
       shards: "2"
       node-version: lts/*
       python: "3.x"
+
+  hygiene-smoke:
+    needs: self-test
+    uses: ./.github/workflows/reusable-hygiene.yml
