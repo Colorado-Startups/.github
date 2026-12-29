@@ -153,6 +153,19 @@ def list_files(repo: str) -> list[str]:
     return sorted(found)
 
 
+def decode_json_strict(raw: bytes) -> str:
+    """Strictly decode JSON bytes (UTF-16 BOM or UTF-8) without replacing bad sequences."""
+    if raw[:2] == b"\xff\xfe":
+        return raw[2:].decode("utf-16-le", "strict")
+    if raw[:2] == b"\xfe\xff":
+        return raw[2:].decode("utf-16-be", "strict")
+    return raw.decode("utf-8", "strict")
+
+
+def _reject_json_constant(token: str) -> None:
+    raise ValueError(f"invalid JSON constant {token!r}")
+
+
 def decode_text(raw: bytes, rel: str) -> str | None:
     """Decode text honoring UTF-16 BOMs; return None for binary non-JSON files."""
     if raw[:2] == b"\xff\xfe":
@@ -226,8 +239,9 @@ def check_repo(
 
         if norm_rel.endswith(".json") and (check_json or check_private):
             try:
-                parsed = json.loads(text)
-            except ValueError as exc:
+                strict_text = decode_json_strict(raw)
+                parsed = json.loads(strict_text, parse_constant=_reject_json_constant)
+            except (UnicodeDecodeError, ValueError) as exc:
                 if check_json:
                     findings.append(f"json: {norm_rel} does not parse ({exc})")
             else:
@@ -449,9 +463,15 @@ def self_test() -> int:
         check("check clean tree passes", check_repo(tmp, check_json=True, check_private=True, check_dashes=True) == [])
 
     with tempfile.TemporaryDirectory() as tmp:
-        _write_tree(tmp, {"bad.json": "{broken\n"})
+        _write_tree(tmp, {
+            "bad.json": "{broken\n",
+            "nan.json": '{"score": NaN}\n',
+            "utf8.json": b'{"s": "\xff"}\n',
+        })
         found = check_repo(tmp, check_json=True)
-        check("check --json flags broken json", len(found) == 1 and found[0].startswith("json:"), str(found))
+        check("check --json flags broken json", any(f.startswith("json: bad.json") for f in found), str(found))
+        check("check --json flags NaN constant", any(f.startswith("json: nan.json") for f in found), str(found))
+        check("check --json flags invalid UTF-8", any(f.startswith("json: utf8.json") for f in found), str(found))
 
     with tempfile.TemporaryDirectory() as tmp:
         _write_tree(tmp, {
