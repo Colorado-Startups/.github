@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   hygiene:
-    uses: Colorado-Startups/.github/.github/workflows/reusable-hygiene.yml@b2e9374f35d6a6be614e890341992d4ebfcbce63 # .github main; bump to the latest main SHA containing reusable-hygiene.yml
+    uses: Colorado-Startups/.github/.github/workflows/reusable-hygiene.yml@c2e18047deabe90e8bbbd2168b60c82fdffedc20 # .github main, 2026-12-29; a newer main SHA upgrades it
     with:
       run-json: true
       run-private-boundary: true
