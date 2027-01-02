@@ -48,7 +48,8 @@ Built jointly by Colorado Startups and [Colorado Compute](https://coloradocomput
 |---|---|
 | Website | [coloradostartups.org](https://coloradostartups.org) |
 | Slack | Ask for an invite at [coloradostartups.org/links](https://coloradostartups.org/links/) |
-| LinkedIn | [Colorado Startups group](https://www.linkedin.com/groups/6786402) |
+| LinkedIn | [Colorado Startups Page](https://www.linkedin.com/company/costartups) · [Colorado Startups Group](https://www.linkedin.com/groups/6786402) |
+| Bluesky | [@coloradostartups.org](https://bsky.app/profile/coloradostartups.org) · [Starter Pack](https://bsky.app/starter-pack/coloradostartups.org/3n64z6kqfka2c) |
 | Colorado Compute | [coloradocompute.org](https://coloradocompute.org/) |
 | Brand guide | [colorado-startups.github.io/brand](https://colorado-startups.github.io/brand/) |
 | Brand repo | [Colorado-Startups/brand](https://github.com/Colorado-Startups/brand) |
